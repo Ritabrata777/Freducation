@@ -53,6 +53,7 @@
     "embla-carousel-react": "^8.6.0",
     "gsap": "^3.15.1",
     "input-otp": "^1.4.2",
+    "jspdf": "^4.2.1",
     "lenis": "^1.3.30",
     "lucide-react": "^0.575.0",
     "mammoth": "^1.12.0",

@@ -8,6 +8,7 @@ type NavItem = { to: string; label: string; adminOnly?: boolean; authOnly?: bool
 
 const NAV: NavItem[] = [
   { to: "/home", label: "Dashboard" },
+  { to: "/ai", label: "AI", authOnly: true },
   { to: "/library", label: "Library" },
   { to: "/my-list", label: "My List", authOnly: true },
   { to: "/requests", label: "Requests", authOnly: true },
@@ -45,9 +46,21 @@ export function TopNav({ query, setQuery, searchPlaceholder = "Search…" }: Top
       <svg style={{ position: "absolute", width: 0, height: 0 }} aria-hidden="true">
         <defs>
           <filter id="lg-dist" x="0%" y="0%" width="100%" height="100%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.008 0.008" numOctaves="2" seed="92" result="noise" />
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.008 0.008"
+              numOctaves="2"
+              seed="92"
+              result="noise"
+            />
             <feGaussianBlur in="noise" stdDeviation="2" result="blurred" />
-            <feDisplacementMap in="SourceGraphic" in2="blurred" scale="70" xChannelSelector="R" yChannelSelector="G" />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="blurred"
+              scale="70"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
           </filter>
         </defs>
       </svg>
@@ -57,7 +70,9 @@ export function TopNav({ query, setQuery, searchPlaceholder = "Search…" }: Top
         <div className="lg-specular" />
         <div className="lg-content">
           <Link to="/home" className="flex items-center gap-2 shrink-0">
-            <span className="font-headline-md text-[20px] text-primary font-bold drop-shadow-sm">Freducation</span>
+            <span className="font-headline-md text-[20px] text-primary font-bold drop-shadow-sm">
+              Freducation
+            </span>
           </Link>
           <nav className="hidden lg:flex items-center gap-1">
             {items.map((it) => {
@@ -77,7 +92,7 @@ export function TopNav({ query, setQuery, searchPlaceholder = "Search…" }: Top
               );
             })}
           </nav>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             {setQuery && (
               <div className="relative w-64 hidden xl:block">
                 <Icon
@@ -112,8 +127,28 @@ export function TopNav({ query, setQuery, searchPlaceholder = "Search…" }: Top
             )}
           </div>
         </div>
+        <nav
+          aria-label="Primary"
+          className="absolute top-[calc(100%+0.5rem)] left-0 right-0 flex gap-2 overflow-x-auto rounded-2xl border border-glass-border bg-surface-container-high/95 p-2 shadow-xl backdrop-blur-xl lg:hidden"
+        >
+          {items.map((it) => {
+            const active = pathname === it.to;
+            return (
+              <Link
+                key={it.to}
+                to={it.to}
+                className={`shrink-0 rounded-xl px-3 py-2 font-label-sm text-[11px] uppercase tracking-wider transition-colors ${
+                  active
+                    ? "bg-glass-input-strong text-white"
+                    : "text-text-secondary hover:bg-glass-surface hover:text-white"
+                }`}
+              >
+                {it.label}
+              </Link>
+            );
+          })}
+        </nav>
       </header>
     </>
   );
 }
-
