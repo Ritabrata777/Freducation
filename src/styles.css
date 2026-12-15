@@ -17,7 +17,8 @@
   --font-headline-lg: "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-display-xl: "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-label-sm: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-mono-code: "Geist", ui-monospace, monospace;
+  --font-mono-code: "Geist Mono", "Geist", ui-monospace, monospace;
+  --font-editorial: "Instrument Serif", Georgia, serif;
 
   /* Typography scale */
   --text-body-md: 16px;
@@ -666,4 +667,72 @@ button.border-outline-variant:disabled {
 .settings-option:hover,
 .settings-option:checked {
   background-color: #2b2b2b;
+}
+
+/* ==========================================================================
+   Atlas 3D Landing — Editorial serif, Lenis smooth scroll, & HUD utilities
+   ========================================================================== */
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.atlas-vignette {
+  background:
+    radial-gradient(ellipse 85% 65% at 50% 45%, transparent 38%, rgba(10, 10, 12, 0.72) 100%);
+}
+
+.atlas-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.atlas-scanline {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(255, 255, 255, 0.025) 50%,
+    transparent 100%
+  );
+  background-size: 100% 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-scroll-indicator {
+    animation: none !important;
+  }
+}
+
+html[data-motion="off"] .atlas-scroll-indicator {
+  animation: none !important;
+}
+
+/* Hide native scrollbar visually while keeping full scroll functionality on the landing page */
+html.atlas-no-scrollbar,
+html.atlas-no-scrollbar body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html.atlas-no-scrollbar::-webkit-scrollbar,
+html.atlas-no-scrollbar body::-webkit-scrollbar {
+  display: none;
 }
